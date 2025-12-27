@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nobel Prize Categories</title>
+
+<style>
+:root{
+    --primary:#b48932;
+    --dark:#5a4527;
+    --light:#f8f2e7;
+    --text-dark:#3a2c1a;
+}
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:var(--light);
+    color:var(--text-dark);
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(90deg,#7a5c2e,#b89963);
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+header img{height:80px}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:center;
+    background:var(--dark);
+    padding:10px;
+    position:sticky;
+    top:0;
+}
+nav a{
+    color:white;
+    padding:15px 25px;
+    text-decoration:none;
+    font-weight:600;
+}
+nav a:hover{
+    background:var(--primary);
+    border-radius:5px;
+}
+
+/* CATEGORY */
+.category-header{
+    text-align:center;
+    padding:40px;
+}
+.category-header h1{
+    color:var(--dark);
+    font-size:2.5rem;
+}
+.category-grid{
+    padding:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+.category-card{
+    background:white;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.25);
+    overflow:hidden;
+}
+.category-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.category-card h3{
+    padding:15px;
+    color:var(--dark);
+}
+.category-card p{
+    padding:0 15px 20px;
+}
+
+/* INFO SECTIONS */
+.info-section{
+    padding:60px 40px;
+}
+.info-section h2{
+    text-align:center;
+    color:var(--dark);
+    margin-bottom:20px;
+}
+.section-intro{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    line-height:1.6;
+}
+.info-box{
+    background:white;
+    max-width:1000px;
+    margin:30px auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.25);
+}
+.info-box h3{
+    color:var(--primary);
+}
+.winner{
+    margin-top:20px;
+    padding:20px;
+    background:#fffaf0;
+    border-left:6px solid var(--primary);
+    border-radius:10px;
+}
+
+/* FOOTER */
+footer{
+    background:#7a5c2e;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="/image/logo.jpg">
+<h1>Nobel Prize Information Portal</h1>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="AboutPage.html">About</a>
+<a href="gallerypage.html">Gallery</a>
+<a href="WinnerPage.html">Winners</a>
+<a href="videopage.html">Videos</a>
+<a href="faqpage.html">FAQs</a>
+<a href="contactpage.html">Contact</a>
+</nav>
+
+<section class="category-header">
+<h1>Nobel Prize Categories</h1>
+<p>Discover all Nobel Prize fields and their global impact.</p>
+</section>
+
+<section class="category-grid">
+<div class="category-card">
+<img src="/image/categories 1.png">
+<h3>Physics</h3>
+<p>Awarded for outstanding discoveries in physics and space sciences.</p>
+</div>
+
+<div class="category-card">
+<img src="/image/categories 2.jpg">
+<h3>Chemistry</h3>
+<p>Honors significant contributions to chemical research.</p>
+</div>
+
+<div class="category-card">
+<img src="/image/event img 3.png">
+<h3>Medicine</h3>
+<p>Recognizes breakthroughs improving human health.</p>
+</div>
+
+<div class="category-card">
+<img src="/image/categories 4.jpg">
+<h3>Peace</h3>
+<p>Awarded for promoting peace and humanitarian efforts.</p>
+</div>
+
+<div class="category-card">
+<img src="/image/categories5.jpg">
+<h3>Literature</h3>
+<p>Celebrates excellence in literary work.</p>
+</div>
+
+<div class="category-card">
+<img src="/image/categories6.jpg">
+<h3>Economic Sciences</h3>
+<p>Honors achievements in economic research.</p>
+</div>
+</section>
+
+<!-- NOMINATIONS -->
+<section class="info-section">
+<h2>Nobel Prize Nominations</h2>
+<p class="section-intro">
+Nominations are invited every year from qualified experts worldwide.
+The process is confidential and strictly regulated.
+</p>
+
+<div class="info-box">
+<h3>Eligible Fields</h3>
+<ul>
+<li>Physics</li>
+<li>Chemistry</li>
+<li>Medicine</li>
+<li>Literature</li>
+<li>Peace</li>
+<li>Economic Sciences</li>
+</ul>
+</div>
+</section>
+
+<!-- WINNERS -->
+<section class="info-section">
+<h2>Nobel Laureates & Career Overview</h2>
+<p class="section-intro">
+Nobel Laureates are individuals whose work has transformed humanity.
+</p>
+
+<div class="info-box">
+<div class="winner">
+<h3>Wilhelm Conrad Röntgen – Physics (1901)</h3>
+<p>Discovered X-rays, transforming medical diagnostics.</p>
+</div>
+
+<div class="winner">
+<h3>Marie Curie – Physics & Chemistry</h3>
+<p>Conducted groundbreaking research on radioactivity.</p>
+</div>
+
+<div class="winner">
+<h3>Henry Dunant – Peace</h3>
+<p>Founder of the International Red Cross.</p>
+</div>
+
+<div class="winner">
+<h3>Rabindranath Tagore – Literature</h3>
+<p>Renowned poet and philosopher with global influence.</p>
+</div>
+</div>
+</section>
+
+<footer>
+© 2025 Nobel Prize Information Portal — All Rights Reserved
+</footer>
+
+</body>
+</html>

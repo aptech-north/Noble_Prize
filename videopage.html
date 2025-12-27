@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nobel Prize Videos</title>
+
+    <style>
+        :root {
+            --primary: #b48932;
+            --dark: #5a4527;
+            --light: #f8f2e7;
+            --text-dark: #3a2c1a;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--light);
+            color: var(--text-dark);
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, #7a5c2e, #b89963);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        header img {
+            height: 80px;
+        }
+
+        /* NAVBAR */
+        nav {
+        display: flex;
+        justify-content: center;
+        background-color: var(--dark);
+        padding: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        position: sticky;
+        top: 0;
+        z-index: 999;
+    }
+    nav a {
+        color: white;
+        padding: 15px 25px;
+        margin: 0 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    nav a:hover {
+        background-color: var(--primary);
+        border-radius: 5px;
+    }
+
+    /* 🔽 WINNERS DROPDOWN CSS 🔽 */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    .dropbtn {
+        color: white;
+        padding: 15px 25px;
+        margin: 0 5px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+        transition: 0.3s;
+    }
+    .dropbtn:hover {
+        background-color: var(--primary);
+        border-radius: 5px;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: white;
+        min-width: 180px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        border-radius: 6px;
+        z-index: 999;
+    }
+
+    .dropdown-content a {
+        color: var(--text-dark);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-weight: 600;
+    }
+
+    .dropdown-content a:hover {
+        background: var(--primary);
+        color: white;
+        border-radius: 4px;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+        animation: fadeIn .25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+
+        /* PAGE TITLE */
+        .page-header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .page-header h1 {
+            color: var(--dark);
+            text-shadow: 2px 2px 5px #d8c088;
+        }
+
+        /* VIDEO GRID */
+        .video-grid {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .video-card iframe {
+            width: 100%;
+            height: 220px;
+            border: none;
+        }
+
+        .video-card h3 {
+            padding: 15px;
+            margin: 0;
+            background: #fff7e6;
+            color: var(--dark);
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 50px;
+            background-color: #7a5c2e;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    
+<header>
+    <img src="/image/logo.jpg" alt="Nobel Prize Logo">
+    <h1>Nobel Prize Information Portal</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="AboutPage.html">About </a>
+    <a href="gallerypage.html">Gallery</a>
+
+    <!-- WINNERS DROPDOWN ADDED -->
+    <div class="dropdown">
+        <a href="WinnerPage.html" class="dropbtn">Winners ▼</a>
+        <div class="dropdown-content">
+            <a href="categories.html">Categories</a>
+            <a href="history.html">History</a>
+            <a href="event.html">Event & News</a>
+        </div>
+    </div>
+
+    <a href="videopage.html">Videos</a>
+    <a href="faqpage.html">FAQs</a>
+    <a href="contactpage.html">Contact</a>
+</nav>
+
+
+    <!-- PAGE TITLE -->
+    <div class="page-header">
+        <h1>🎥 Nobel Prize Official Videos</h1>
+        <p>Interviews • Ceremonies • Achievements • Highlights</p>
+    </div>
+
+    <!-- VIDEO GRID -->
+<div class="video-grid">
+
+    <div class="video-card">
+        <iframe width="325" height="577"
+            src="https://www.youtube.com/embed/cg1WL9GcgyM"
+            title="Nobel Prize laureate Svante Pääbo receives his medal."
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+        <h3>Nobel Prize Ceremony Highlights</h3>
+    </div>
+
+    <div class="video-card">
+        <iframe width="325" height="577"
+            src="https://www.youtube.com/embed/fCx__qCtSI4"
+            title="The Nobel Prize wraps the medals to be delivered to the 2021 laureates"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+        <h3>Meet the Nobel Laureates</h3>
+    </div>
+
+    <div class="video-card">
+        <iframe width="325" height="577"
+            src="https://www.youtube.com/embed/44SclrS-TDo"
+            title="Alfred Nobel: Inventor of Dynamite and Founder of the Nobel Prize #science"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+        <h3>History of the Nobel Prize</h3>
+    </div>
+
+    <div class="video-card">
+        <iframe width="325" height="577"
+            src="https://www.youtube.com/embed/jc2Q8w2VT3Q"
+            title="The Discovery of the Atom: From Ancient Philosophy to Modern Science"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+        <h3>Science & Discovery Explained</h3>
+    </div>
+
+</div>
+
+    <!-- FOOTER (Same as Home) -->
+    <footer>
+        <h3>About the Nobel Prize</h3>
+        <p>The Nobel Prize honors individuals who change the world through innovation, peace, science, and creativity.
+        </p>
+        <hr style="width:80%; border:1px solid #d7c098;">
+        <p>© 2025 Nobel Prize Information Website | Created for eProjects</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Nobel Prize Information</title>
+
+    <style>
+        :root {
+            --primary: #b48932;
+            --dark: #5a4527;
+            --light: #f8f2e7;
+            --text-dark: #3a2c1a;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--light);
+            color: var(--text-dark);
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, #7a5c2e, #b89963);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+        }
+        header img { height: 80px; }
+
+        /* NAVBAR */
+    nav {
+        display: flex;
+        justify-content: center;
+        background-color: var(--dark);
+        padding: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        position: sticky;
+        top: 0;
+        z-index: 999;
+    }
+    nav a {
+        color: white;
+        padding: 15px 25px;
+        margin: 0 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    nav a:hover {
+        background-color: var(--primary);
+        border-radius: 5px;
+    }
+
+    /* 🔽 WINNERS DROPDOWN CSS 🔽 */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    .dropbtn {
+        color: white;
+        padding: 15px 25px;
+        margin: 0 5px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+        transition: 0.3s;
+    }
+    .dropbtn:hover {
+        background-color: var(--primary);
+        border-radius: 5px;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: white;
+        min-width: 180px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        border-radius: 6px;
+        z-index: 999;
+    }
+
+    .dropdown-content a {
+        color: var(--text-dark);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-weight: 600;
+    }
+
+    .dropdown-content a:hover {
+        background: var(--primary);
+        color: white;
+        border-radius: 4px;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+        animation: fadeIn .25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+
+
+
+
+
+        /* HERO */
+        .hero-about {
+            height: 350px;
+            background: url('/image/aboutbg.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 3px 3px 10px black;
+            flex-direction: column;
+        }
+        .hero-about h1 { font-size: 3rem; }
+
+        /* GENERAL SECTION */
+        section {
+            padding: 60px 70px;
+            text-align: center;
+        }
+        .about-text {
+            max-width: 900px;
+            margin: auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #5a4527;
+        }
+
+        /* TWO COLUMN */
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .two-col img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        /* CARDS */
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* GOLD SHINE EFFECT */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,100,0.3), transparent 60%);
+            transform: rotate(25deg);
+            transition: 0.6s;
+            opacity: 0;
+        }
+
+        .card:hover::before {
+            top: -30%;
+            left: -20%;
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+        }
+
+        /* FACTS BAR */
+        .facts {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .facts div h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #7a5c2e;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.9s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+<header>
+    <img src="/image/logo.jpg" alt="Nobel Prize Logo">
+    <h1>Nobel Prize Information Portal</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="AboutPage.html">About </a>
+    <a href="gallerypage.html">Gallery</a>
+
+    <!-- WINNERS DROPDOWN ADDED -->
+    <div class="dropdown">
+        <a href="WinnerPage.html" class="dropbtn">Winners ▼</a>
+        <div class="dropdown-content">
+            <a href="categories.html">Categories</a>
+            <a href="history.html">History</a>
+            <a href="event.html">Event & News</a>
+        </div>
+    </div>
+
+    <a href="videopage.html">Videos</a>
+    <a href="faqpage.html">FAQs</a>
+    <a href="contactpage.html">Contact</a>
+</nav>
+
+<div class="hero-about reveal">
+    <h1>About the Nobel Prize</h1>
+    <p>Honoring Global Excellence Since 1901</p>
+</div>
+
+<section class="reveal">
+    <h2>What is the Nobel Prize?</h2>
+    <p class="about-text">
+        The Nobel Prize is the world's most respected international award, honoring
+        individuals and organizations whose discoveries, ideas, and contributions
+        have transformed humanity. Established by Alfred Nobel in 1895, the prize
+        celebrates excellence in Peace, Literature, Physics, Chemistry, Medicine,
+        and Economic Sciences. For more than a century, it has inspired the world
+        by recognizing those who advance knowledge and uplift society.
+    </p>
+</section>
+
+<section class="reveal">
+    <h2>Alfred Nobel — The Founder</h2>
+
+    <div class="two-col">
+        <img src="/image/about img.png">
+
+        <div style="text-align:left; font-size:1.1rem; line-height:1.9;">
+            Alfred Nobel (1833–1896) was a Swedish chemist, inventor, engineer,
+            entrepreneur, and humanitarian. Although he invented dynamite,
+            Nobel wanted his legacy to be one of peace and progress. In his will,
+            he dedicated his entire fortune to establishing the Nobel Prize,
+            intended for those who brought the “greatest benefit to humankind.”
+        </div>
+    </div>
+</section>
+
+<section class="reveal">
+    <h2>Our Mission & Vision</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Mission</h3>
+            <p>To educate, inspire, and spread knowledge about the history and purpose of the Nobel Prize.</p>
+        </div>
+        <div class="card">
+            <h3>Vision</h3>
+            <p>To highlight and honor individuals whose work reshapes the future of humanity.</p>
+        </div>
+        <div class="card">
+            <h3>Purpose</h3>
+            <p>To celebrate achievements that contribute to peace, science, literature, and human progress.</p>
+        </div>
+    </div>
+</section>
+
+<section class="facts reveal">
+    <div><h1>6</h1><p>Prize Categories</p></div>
+    <div><h1>120+</h1><p>Years of Legacy</p></div>
+    <div><h1>1000+</h1><p>Global Laureates</p></div>
+</section>
+
+<footer>
+    <h3>About This Project</h3>
+    <p>This website is created to share knowledge, history, and achievements related to the Nobel Prize.</p>
+    <hr style="width:80%; border:1px solid #d7c098;">
+    <p>© 2025 Nobel Prize Information Website | Designed for eProjects</p>
+</footer>
+
+<script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    window.addEventListener('scroll', () => {
+        reveals.forEach(el => {
+            const top = el.getBoundingClientRect().top;
+            if (top < window.innerHeight - 100) {
+                el.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

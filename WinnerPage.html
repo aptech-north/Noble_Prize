@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nobel Prize Winners</title>
+
+    <style>
+        :root {
+            --primary: #b48932;
+            --dark: #5a4527;
+            --light: #f8f2e7;
+            --text-dark: #3a2c1a;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--light);
+            color: var(--text-dark);
+        }
+
+        /* HEADER (Same as About Page) */
+        header {
+            background: linear-gradient(90deg, #7a5c2e, #b89963);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+        }
+        header img { height: 80px; }
+
+        /* NAVBAR (Same as About Page) */
+        /* NAVBAR */
+    nav {
+        display: flex;
+        justify-content: center;
+        background-color: var(--dark);
+        padding: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        position: sticky;
+        top: 0;
+        z-index: 999;
+    }
+    nav a {
+        color: white;
+        padding: 15px 25px;
+        margin: 0 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    nav a:hover {
+        background-color: var(--primary);
+        border-radius: 5px;
+    }
+
+    /* 🔽 WINNERS DROPDOWN CSS 🔽 */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    .dropbtn {
+        color: white;
+        padding: 15px 25px;
+        margin: 0 5px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+        transition: 0.3s;
+    }
+    .dropbtn:hover {
+        background-color: var(--primary);
+        border-radius: 5px;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: white;
+        min-width: 180px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        border-radius: 6px;
+        z-index: 999;
+    }
+
+    .dropdown-content a {
+        color: var(--text-dark);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-weight: 600;
+    }
+
+    .dropdown-content a:hover {
+        background: var(--primary);
+        color: white;
+        border-radius: 4px;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+        animation: fadeIn .25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+        /* HERO */
+        .hero {
+            height: 330px;
+            background: url('/image/winnerbg.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            text-shadow: 3px 3px 10px black;
+        }
+        .hero h1 { font-size: 3rem; }
+
+        /* SECTION */
+        section {
+            padding: 60px 70px;
+            text-align: center;
+        }
+
+        /* CATEGORY GRID */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .cat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.15);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cat-card h3 {
+            margin-top: 10px;
+            color: var(--primary);
+        }
+
+        /* GOLD SHINE EFFECT */
+        .cat-card::before {
+            content: "";
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,100,0.28), transparent 60%);
+            transform: rotate(25deg);
+            transition: 0.6s;
+            opacity: 0;
+        }
+        .cat-card:hover::before {
+            opacity: 1;
+            top: -30%;
+            left: -20%;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+        }
+
+        /* WINNER LIST */
+        .winner-list {
+            text-align: left;
+            max-width: 850px;
+            margin: auto;
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .winner {
+            background: white;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+        .winner:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.25);
+        }
+
+        /* FOOTER (Same as About Page) */
+        footer {
+            background-color: #7a5c2e;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.9s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <img src="/image/logo.jpg" alt="Nobel Prize Logo">
+    <h1>Nobel Prize Information Portal</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="AboutPage.html">About </a>
+    <a href="gallerypage.html">Gallery</a>
+
+    <!-- WINNERS DROPDOWN ADDED -->
+    <div class="dropdown">
+        <a href="WinnerPage.html" class="dropbtn">Winners ▼</a>
+        <div class="dropdown-content">
+            <a href="categories.html">Categories</a>
+            <a href="history.html">History</a>
+            <a href="event.html">Event & News</a>
+        </div>
+    </div>
+
+    <a href="videopage.html">Videos</a>
+    <a href="faqpage.html">FAQs</a>
+    <a href="contactpage.html">Contact</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero reveal">
+    <h1>Nobel Prize Winners</h1>
+    <p>Celebrating Excellence & Human Achievement</p>
+</div>
+
+<!-- CATEGORY CARDS -->
+<section class="reveal">
+    <h2>Nobel Prize Categories</h2>
+
+    <div class="category-grid">
+        <div class="cat-card">
+            <h3>Physics</h3>
+            <p>Honoring breakthroughs in understanding the universe.</p>
+        </div>
+        <div class="cat-card">
+            <h3>Chemistry</h3>
+            <p>Recognizing discoveries that transform science.</p>
+        </div>
+        <div class="cat-card">
+            <h3>Medicine</h3>
+            <p>Advancing life-saving medical innovations.</p>
+        </div>
+        <div class="cat-card">
+            <h3>Literature</h3>
+            <p>Awarding exceptional literary contributions.</p>
+        </div>
+        <div class="cat-card">
+            <h3>Peace</h3>
+            <p>Promoting harmony and global unity.</p>
+        </div>
+        <div class="cat-card">
+            <h3>Economic Sciences</h3>
+            <p>Improving understanding of global economies.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SAMPLE WINNERS -->
+<section class="reveal">
+    <h2>Recent Nobel Prize Winners</h2>
+
+    <div class="winner-list">
+        <div class="winner">
+            <strong>2024 — Physics:</strong> Awarded for advancements in quantum information science.
+        </div>
+        <div class="winner">
+            <strong>2024 — Chemistry:</strong> Recognized for groundbreaking nanomaterial discoveries.
+        </div>
+        <div class="winner">
+            <strong>2024 — Medicine:</strong> Awarded for research that revolutionized gene therapy.
+        </div>
+        <div class="winner">
+            <strong>2024 — Peace:</strong> Honored efforts in global conflict resolution.
+        </div>
+        <div class="winner">
+            <strong>2024 — Literature:</strong> Awarded for powerful storytelling that shaped world culture.
+        </div>
+        <div class="winner">
+            <strong>2024 — Economic Sciences:</strong> Recognized for advancements in behavioral economics.
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>About This Project</h3>
+    <p>This website is created to share knowledge, history, and achievements related to the Nobel Prize.</p>
+    <hr style="width:80%; border:1px solid #d7c098;">
+    <p>© 2025 Nobel Prize Information Website | Designed for eProjects</p>
+</footer>
+
+<!-- SCROLL REVEAL SCRIPT -->
+<script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    window.addEventListener('scroll', () => {
+        reveals.forEach(el => {
+            const top = el.getBoundingClientRect().top;
+            if (top < window.innerHeight - 100) {
+                el.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

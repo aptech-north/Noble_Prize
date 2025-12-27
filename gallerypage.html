@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nobel Prize Gallery</title>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #b48932;
+            --dark: #5a4527;
+            --light: #f8f2e7;
+            --text-dark: #3a2c1a;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--light);
+            color: var(--text-dark);
+        }
+
+        /* HEADER SAME AS INDEX */
+        header {
+            background: linear-gradient(90deg, #7a5c2e, #b89963);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        header img { height: 80px; }
+
+       /* NAVBAR */
+    nav {
+        display: flex;
+        justify-content: center;
+        background-color: var(--dark);
+        padding: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        position: sticky;
+        top: 0;
+        z-index: 999;
+    }
+    nav a {
+        color: white;
+        padding: 15px 25px;
+        margin: 0 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    nav a:hover {
+        background-color: var(--primary);
+        border-radius: 5px;
+    }
+
+    /* 🔽 WINNERS DROPDOWN CSS 🔽 */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    .dropbtn {
+        color: white;
+        padding: 15px 25px;
+        margin: 0 5px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+        transition: 0.3s;
+    }
+    .dropbtn:hover {
+        background-color: var(--primary);
+        border-radius: 5px;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: white;
+        min-width: 180px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        border-radius: 6px;
+        z-index: 999;
+    }
+
+    .dropdown-content a {
+        color: var(--text-dark);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-weight: 600;
+    }
+
+    .dropdown-content a:hover {
+        background: var(--primary);
+        color: white;
+        border-radius: 4px;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+        animation: fadeIn .25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+
+        /* HERO */
+        .hero-gallery {
+            height: 250px;
+            background: url('/image/background.png') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 3px 3px 10px black;
+            flex-direction: column;
+        }
+        .hero-gallery h1 {
+            font-size: 3rem;
+        }
+
+        /* CATEGORY BUTTONS */
+        .categories {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .categories button {
+            padding: 12px 25px;
+            margin: 8px;
+            background: var(--dark);
+            border: none;
+            color: white;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .categories button:hover,
+        .categories button.active {
+            background: var(--primary);
+            transform: scale(1.08);
+        }
+
+        /* GALLERY GRID */
+        .gallery {
+            padding: 40px 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            transition: 0.4s;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.15);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* GOLD SHINE */
+        .shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .shine::after {
+            content: "";
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+            transform: rotate(25deg);
+            transition: 0.6s;
+        }
+        .shine:hover::after {
+            top: 100%;
+            left: 100%;
+        }
+
+        /* LIGHTBOX */
+        #lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+
+        /* FOOTER SAME AS INDEX */
+        footer {
+            margin-top: 50px;
+            background-color: #7a5c2e;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="/image/logo.jpg" alt="Nobel Prize Logo">
+    <h1>Nobel Prize Information Portal</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="AboutPage.html">About </a>
+    <a href="gallerypage.html">Gallery</a>
+
+    <!-- WINNERS DROPDOWN ADDED -->
+    <div class="dropdown">
+        <a href="WinnerPage.html" class="dropbtn">Winners ▼</a>
+        <div class="dropdown-content">
+            <a href="categories.html">Categories</a>
+            <a href="history.html">History</a>
+            <a href="event.html">Event & News</a>
+        </div>
+    </div>
+
+    <a href="videopage.html">Videos</a>
+    <a href="faqpage.html">FAQs</a>
+    <a href="contactpage.html">Contact</a>
+</nav>
+
+
+<div class="hero-gallery">
+    <h1>Nobel Prize Gallery</h1>
+    <p>Explore Medals, Laureates & Ceremonies</p>
+</div>
+
+<!-- CATEGORY FILTER BUTTONS -->
+<div class="categories">
+    <button class="active" onclick="filterGallery('all')">All</button>
+    <button onclick="filterGallery('medals')"> Medals</button>
+    <button onclick="filterGallery('winners')"> Winners</button>
+    <button onclick="filterGallery('ceremonies')"> Ceremonies</button>
+    <button onclick="filterGallery('history')"> History</button>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery">
+
+    <!-- MEDALS -->
+    <div class="shine item medals"><img src="/image/gallery1.jpg" onclick="openLightbox(this.src)"></div>
+    <div class="shine item medals"><img src="/image/gallery2.jpg" onclick="openLightbox(this.src)"></div>
+
+    <!-- WINNERS -->
+    <div class="shine item winners"><img src="/image/gallery3.jpg" onclick="openLightbox(this.src)"></div>
+    <div class="shine item winners"><img src="/image/gallery4.jpg" onclick="openLightbox(this.src)"></div>
+
+    <!-- CEREMONIES -->
+    <div class="shine item ceremonies"><img src="/image/gallery5.jpg" onclick="openLightbox(this.src)"></div>
+    <div class="shine item ceremonies"><img src="/image/gallery6.jpg" onclick="openLightbox(this.src)"></div>
+
+    <!-- HISTORY -->
+    <div class="shine item history"><img src="/image/gallery7.jpg" onclick="openLightbox(this.src)"></div>
+    <div class="shine item history"><img src="/image/gallery8.jpg" onclick="openLightbox(this.src)"></div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img">
+</div>
+
+<footer>
+    <h3>About the Nobel Prize</h3>
+    <p>The Nobel Prize honors individuals who change the world through innovation, peace, science, and creativity.</p>
+    <hr style="width:80%; border:1px solid #d7c098;">
+    <p>© 2025 Nobel Prize Information Website | Created for eProjects</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init();</script>
+
+<script>
+function filterGallery(category) {
+    let items = document.querySelectorAll('.item');
+    let btns = document.querySelectorAll('.categories button');
+
+    btns.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+
+function openLightbox(src) {
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
